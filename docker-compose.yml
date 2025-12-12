@@ -2,9 +2,13 @@ version: '3.7'
 
 services:
   runner:
-    build: .
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
     ports:
       - "3000:3000"   # Node + noVNC web UI
+      - "5901:5901"   # VNC server
+      - "6080:6080"   # noVNC web interface
     volumes:
       - ./runner:/usr/src/app/runner
       - ./docker/novnc:/usr/src/app/novnc
