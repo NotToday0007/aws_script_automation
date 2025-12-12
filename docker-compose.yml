@@ -1,0 +1,12 @@
+version: '3.7'
+
+services:
+  runner:
+    build: .
+    ports:
+      - "3000:3000"   # Node + noVNC web UI
+    volumes:
+      - ./runner:/usr/src/app/runner
+      - ./docker/novnc:/usr/src/app/novnc
+      - ./docker/websockify:/usr/src/app/websockify
+      - ./docker/scripts:/usr/src/app/scripts
